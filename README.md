@@ -1,14 +1,16 @@
 # EcoPoint — Demo Publik
 
-Demo **user-only** dengan tampilan asli EcoPoint untuk mencoba alur siswa langsung di browser: daftar/login, ambil quest, upload bukti, submit, lihat history, dan simulasi pemberian/pemotongan ECOPOINT.
+Demo statis dengan tampilan asli EcoPoint untuk mencoba alur siswa dan admin langsung di browser.
 
 ## Link demo
-`https://harpavikendrapangagung-oss.github.io/eco-point-demo/`
+- Siswa: `https://harpavikendrapangagung-oss.github.io/eco-point-demo/`
+- Admin: `https://harpavikendrapangagung-oss.github.io/eco-point-demo/admin.html`
 
 ## Catatan penting
-- Ini demo statis untuk GitHub Pages: **tanpa PHP, tanpa MySQL, tanpa panel admin**.
-- Data disimpan di `localStorage` browser masing-masing (key `ecopoint-demo-v2`); hapus data situs untuk reset.
-- Tidak ada akun demo. Silakan daftar bebas (NISN 8–12 digit, password minimal 6 karakter).
-- Verifikasi admin disimulasikan otomatis setelah ±2,5 detik; pemotongan poin setelah ±10 detik agar alur user bisa dicoba.
+- Ini demo statis untuk GitHub Pages: **tanpa PHP, tanpa MySQL, tanpa data asli**.
+- Demo siswa memakai `localStorage` key `ecopoint-demo-v2`; hapus data situs untuk reset.
+- Demo admin memakai data simulasi terpisah (key `ecopoint-admin-demo-v1`), tanpa login, dan tidak terhubung ke demo siswa.
+- Tidak ada akun demo siswa. Silakan daftar bebas (NISN 8–12 digit, password minimal 6 karakter).
+- Verifikasi admin pada demo siswa disimulasikan otomatis setelah ±2,5 detik; pemotongan poin setelah ±10 detik agar alur user bisa dicoba.
 - Upload demo dibatasi JPG/PNG/MP4/WebM maksimal 20 MB per file.
-- Source lengkap PHP/MySQL dan panel admin ada di repo private `eco-point-team`.
+- Source lengkap PHP/MySQL dan panel admin asli ada di repo private `eco-point-team`.
