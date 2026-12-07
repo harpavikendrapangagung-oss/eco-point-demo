@@ -269,21 +269,21 @@
   function adminLoginView() {
     return '<div class="auth-wrap"><div class="auth-card">' +
       '<section class="auth-visual">' + brand() +
-        '<h2 class="auth-tagline">Area <span>Administrator</span> EcoPoint.</h2>' +
-        '<p class="auth-note">Masuk untuk memverifikasi quest, mengelola siswa, dan mengatur ECOPOINT.</p>' +
-        '<img class="coin coin-lg" src="assets/img/ecopoint.svg" alt="Koin ECOPOINT">' +
-        '<div class="d-flex gap-2 mt-4 flex-wrap"><span class="demo-chip"><i class="bi bi-shield-lock"></i> Panel Admin</span><span class="demo-chip"><i class="bi bi-database-check"></i> Data Simulasi</span></div>' +
+        '<div class="admin-login-copy">' +
+          '<span class="admin-login-label">Panel internal</span>' +
+          '<h2 class="auth-tagline">Verifikasi quest dan kelola poin siswa.</h2>' +
+          '<p class="auth-note">Gunakan akun admin yang diberikan penanggung jawab EcoPoint.</p>' +
+        '</div>' +
       '</section>' +
       '<section class="auth-form">' +
-        '<div class="d-flex justify-content-between align-items-start"><div><h1>Login Admin</h1><p class="subtitle">Akses verifikasi dan pengelolaan ECOPOINT.</p></div><img class="coin coin-sm" src="assets/img/ecopoint.svg" alt=""></div>' +
+        '<div><h1>Login Admin</h1><p class="subtitle">Masuk untuk membuka panel verifikasi dan pengelolaan ECOPOINT.</p></div>' +
         '<div class="section-divider"></div>' +
         '<form id="adminLoginForm" novalidate>' +
-          '<div class="mb-3"><label class="field-label" for="adminUsername">Username</label><div class="input-icon"><i class="bi bi-person"></i><input class="form-control-eco" id="adminUsername" type="text" placeholder="admin" autocomplete="username" required></div></div>' +
+          '<div class="mb-3"><label class="field-label" for="adminUsername">Username</label><div class="input-icon"><i class="bi bi-person"></i><input class="form-control-eco" id="adminUsername" type="text" placeholder="Username admin" autocomplete="username" required></div></div>' +
           '<div class="mb-3"><label class="field-label" for="adminPassword">Password</label><div class="input-icon"><i class="bi bi-lock"></i><input class="form-control-eco" id="adminPassword" type="password" placeholder="Kata sandi" autocomplete="current-password" required><button class="password-toggle" type="button" id="toggleAdminPassword" aria-label="Tampilkan password" aria-pressed="false"><i class="bi bi-eye"></i></button></div></div>' +
           '<div class="alert alert-danger py-2 small d-none" id="adminLoginError"></div>' +
-          '<button class="btn btn-eco w-100" type="submit"><i class="bi bi-box-arrow-in-right me-1"></i> Masuk ke Panel Admin</button>' +
+          '<button class="btn btn-eco w-100" type="submit"><i class="bi bi-box-arrow-in-right me-1"></i> Masuk</button>' +
         '</form>' +
-        '<div class="text-muted-eco small mt-3">Demo: <strong>admin</strong> / <strong>admin123</strong></div>' +
       '</section>' +
     '</div></div>';
   }
