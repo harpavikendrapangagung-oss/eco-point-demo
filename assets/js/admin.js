@@ -1,6 +1,8 @@
 (function () {
   'use strict';
   const KEY = 'ecopoint-admin-demo-v1';
+  const AUTH_KEY = 'ecopoint-admin-demo-auth';
+  const DEMO_ADMIN = { username: 'admin', password: 'admin123' };
   const DAY_MS = 24 * 60 * 60 * 1000;
   const $ = (selector, root) => (root || document).querySelector(selector);
   const $$ = (selector, root) => Array.from((root || document).querySelectorAll(selector));
@@ -15,7 +17,24 @@
   ];
 
   let state = load();
+  let memoryAuth = false;
   if (!localStorage.getItem(KEY)) save();
+
+  function isAuthed() {
+    try {
+      return sessionStorage.getItem(AUTH_KEY) === '1';
+    } catch (error) {
+      return memoryAuth;
+    }
+  }
+
+  function setAuthed(value) {
+    memoryAuth = Boolean(value);
+    try {
+      if (value) sessionStorage.setItem(AUTH_KEY, '1');
+      else sessionStorage.removeItem(AUTH_KEY);
+    } catch (error) {}
+  }
 
   function uid(prefix) {
     return prefix + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
@@ -247,6 +266,28 @@
     return '<a class="brand" href="#dashboard"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-6-2-8-7-6-12 5 .5 9 3 10 8 .6 3-1.5 3.5-4 4Z"/><path d="M7 10c3 2 5 5 6 10"/></svg></span><span class="brand-text"><strong>EcoPoint</strong><small>Digital Ecobrick</small></span></a>';
   }
 
+  function adminLoginView() {
+    return '<div class="auth-wrap"><div class="auth-card">' +
+      '<section class="auth-visual">' + brand() +
+        '<h2 class="auth-tagline">Area <span>Administrator</span> EcoPoint.</h2>' +
+        '<p class="auth-note">Masuk untuk memverifikasi quest, mengelola siswa, dan mengatur ECOPOINT.</p>' +
+        '<img class="coin coin-lg" src="assets/img/ecopoint.svg" alt="Koin ECOPOINT">' +
+        '<div class="d-flex gap-2 mt-4 flex-wrap"><span class="demo-chip"><i class="bi bi-shield-lock"></i> Panel Admin</span><span class="demo-chip"><i class="bi bi-database-check"></i> Data Simulasi</span></div>' +
+      '</section>' +
+      '<section class="auth-form">' +
+        '<div class="d-flex justify-content-between align-items-start"><div><h1>Login Admin</h1><p class="subtitle">Akses verifikasi dan pengelolaan ECOPOINT.</p></div><img class="coin coin-sm" src="assets/img/ecopoint.svg" alt=""></div>' +
+        '<div class="section-divider"></div>' +
+        '<form id="adminLoginForm" novalidate>' +
+          '<div class="mb-3"><label class="field-label" for="adminUsername">Username</label><div class="input-icon"><i class="bi bi-person"></i><input class="form-control-eco" id="adminUsername" type="text" placeholder="admin" autocomplete="username" required></div></div>' +
+          '<div class="mb-3"><label class="field-label" for="adminPassword">Password</label><div class="input-icon"><i class="bi bi-lock"></i><input class="form-control-eco" id="adminPassword" type="password" placeholder="Kata sandi" autocomplete="current-password" required><button class="password-toggle" type="button" id="toggleAdminPassword" aria-label="Tampilkan password" aria-pressed="false"><i class="bi bi-eye"></i></button></div></div>' +
+          '<div class="alert alert-danger py-2 small d-none" id="adminLoginError"></div>' +
+          '<button class="btn btn-eco w-100" type="submit"><i class="bi bi-box-arrow-in-right me-1"></i> Masuk ke Panel Admin</button>' +
+        '</form>' +
+        '<div class="text-muted-eco small mt-3">Demo: <strong>admin</strong> / <strong>admin123</strong></div>' +
+      '</section>' +
+    '</div></div>';
+  }
+
   function nav(active) {
     const links = [
       ['dashboard', 'Dashboard'], ['users', 'Data User'], ['quests', 'Kelola Quest'],
@@ -273,7 +314,7 @@
   }
 
   function menu() {
-    return '<div class="offcanvas offcanvas-end offcanvas-eco" tabindex="-1" id="appMenu" aria-labelledby="appMenuLabel"><div class="offcanvas-header"><div><h5 class="offcanvas-title fw-bold" id="appMenuLabel">Menu Admin</h5><span class="text-muted-eco" style="font-size:.74rem">EcoPoint · Area Administrator</span></div><button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Tutup"></button></div><div class="offcanvas-body"><a class="offcanvas-link" href="#dashboard"><i class="bi bi-speedometer2"></i> Dashboard</a><a class="offcanvas-link" href="#users"><i class="bi bi-people"></i> Data User</a><a class="offcanvas-link" href="#quests"><i class="bi bi-list-check"></i> Kelola Quest</a><a class="offcanvas-link" href="#approvals"><i class="bi bi-check2-square"></i> Verifikasi Quest</a><a class="offcanvas-link" href="#points"><i class="bi bi-coin"></i> Kelola ECOPOINT</a><div class="section-divider"></div><a class="offcanvas-link" href="index.html"><i class="bi bi-arrow-left-right"></i> Mode Siswa</a></div></div>';
+    return '<div class="offcanvas offcanvas-end offcanvas-eco" tabindex="-1" id="appMenu" aria-labelledby="appMenuLabel"><div class="offcanvas-header"><div><h5 class="offcanvas-title fw-bold" id="appMenuLabel">Menu Admin</h5><span class="text-muted-eco" style="font-size:.74rem">EcoPoint · Area Administrator</span></div><button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Tutup"></button></div><div class="offcanvas-body"><a class="offcanvas-link" href="#dashboard"><i class="bi bi-speedometer2"></i> Dashboard</a><a class="offcanvas-link" href="#users"><i class="bi bi-people"></i> Data User</a><a class="offcanvas-link" href="#quests"><i class="bi bi-list-check"></i> Kelola Quest</a><a class="offcanvas-link" href="#approvals"><i class="bi bi-check2-square"></i> Verifikasi Quest</a><a class="offcanvas-link" href="#points"><i class="bi bi-coin"></i> Kelola ECOPOINT</a><div class="section-divider"></div><a class="offcanvas-link" href="index.html"><i class="bi bi-arrow-left-right"></i> Mode Siswa</a><a class="offcanvas-link is-danger" href="#" data-admin-logout><i class="bi bi-box-arrow-right"></i> Log Out</a></div></div>';
   }
 
   function dashboardView() {
@@ -448,6 +489,10 @@
   function render() {
     const app = $('#app');
     if (!app) return;
+    if (!isAuthed()) {
+      app.innerHTML = adminLoginView();
+      return;
+    }
     const route = currentRoute();
     const views = {
       dashboard: dashboardView,
@@ -460,6 +505,23 @@
   }
 
   document.addEventListener('click', (event) => {
+    if (event.target.closest('#toggleAdminPassword')) {
+      const input = $('#adminPassword');
+      const button = event.target.closest('#toggleAdminPassword');
+      if (!input || !button) return;
+      const show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      button.setAttribute('aria-pressed', show ? 'true' : 'false');
+      const icon = $('i', button);
+      if (icon) icon.className = show ? 'bi bi-eye-slash' : 'bi bi-eye';
+      return;
+    }
+    if (event.target.closest('[data-admin-logout]')) {
+      event.preventDefault();
+      setAuthed(false);
+      location.hash = '#dashboard';
+      return render();
+    }
     const approve = event.target.closest('[data-approve]');
     if (approve) return decideQuest(approve.getAttribute('data-approve'), true);
     const reject = event.target.closest('[data-reject]');
@@ -531,6 +593,21 @@
   });
 
   document.addEventListener('submit', (event) => {
+    if (event.target.id === 'adminLoginForm') {
+      event.preventDefault();
+      clearError($('#adminLoginError'));
+      const username = $('#adminUsername').value.trim();
+      const password = $('#adminPassword').value;
+      if (username !== DEMO_ADMIN.username || password !== DEMO_ADMIN.password) {
+        showError($('#adminLoginError'), 'Username atau password admin salah.');
+        toast('Login admin gagal. Gunakan kredensial demo.', 'error');
+        return;
+      }
+      setAuthed(true);
+      location.hash = '#dashboard';
+      toast('Selamat datang, Admin EcoPoint!');
+      return render();
+    }
     if (event.target.id === 'templateForm') {
       event.preventDefault();
       const id = $('#templateId').value || uid('t');
