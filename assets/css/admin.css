@@ -1,5 +1,6 @@
 body.admin-demo {
-  background: #eef3f0;
+  background: #e7f0ea;
+  color: #16312c;
 }
 
 body.admin-demo::before,
@@ -9,10 +10,41 @@ body.admin-demo::after {
 
 .admin-demo .topbar {
   padding: .85rem 1rem;
-  border: 1px solid #dce7e2;
+  border: 1px solid #0e5b4d;
   border-radius: 18px;
-  background: #fff;
-  box-shadow: 0 6px 20px rgba(11, 43, 39, .06);
+  background: #0e5b4d;
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(11, 43, 39, .14);
+}
+
+.admin-demo .topbar .brand,
+.admin-demo .topbar .brand:hover {
+  color: #fff;
+}
+
+.admin-demo .topbar .brand-text small {
+  color: rgba(255, 255, 255, .64);
+}
+
+.admin-demo .topbar .brand-mark {
+  background: rgba(255, 255, 255, .14);
+  box-shadow: none;
+}
+
+.admin-demo .topbar .text-muted-eco {
+  color: rgba(255, 255, 255, .66) !important;
+}
+
+.admin-demo .topbar .icon-btn {
+  border-color: rgba(255, 255, 255, .18);
+  background: rgba(255, 255, 255, .12);
+  color: #fff;
+  box-shadow: none;
+}
+
+.admin-demo .topbar .avatar {
+  background: #dff0a8;
+  color: #123c33;
 }
 
 .admin-demo .page-wrap {
@@ -35,6 +67,7 @@ body.admin-demo::after {
 
 .admin-demo .stat-card {
   border-radius: 15px;
+  background: linear-gradient(180deg, #fff 0%, #f2f8f4 100%);
 }
 
 .admin-demo .admin-nav a {
